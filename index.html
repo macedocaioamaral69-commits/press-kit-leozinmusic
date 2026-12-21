@@ -4,7 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="dark">
-<link rel="icon" type="image/svg+xml" href="assets/logo/leozin-logo.svg">
+<!-- favicon quadrado com o "le" da própria logo: a logo inteira,
+     larga, virava uma tirinha ilegível no tamanho da aba -->
+<link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="assets/favicon-192.png">
+<link rel="apple-touch-icon" href="assets/favicon-192.png">
 <title>leozinmusic — Press Kit</title>
 <meta name="description" content="Press kit oficial do leozinmusic. Lançamentos, sets, fotos e bookings.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -223,10 +227,10 @@ section{padding:clamp(34px,5.5vh,56px) 0}
 @media(max-width:720px){
   .track-list{gap:18px}
   .set-name{font-size:16px;min-height:2.24em}
-  .set-sub{font-size:10px;letter-spacing:.02em}
+  .set-sub{font-size:10px;letter-spacing:.02em;white-space:normal;line-height:1.4}
   .set-meta{min-height:60px}
   .set-play{width:46px;height:46px}
-  .set-time{font-size:10.5px;width:82px;min-width:82px}
+  .set-time{font-size:10.5px;width:90px;min-width:90px}
 }
 @media(max-width:420px){.set-top{gap:10px}}
 
@@ -344,7 +348,7 @@ section{padding:clamp(34px,5.5vh,56px) 0}
 .wa-float:hover{transform:translateY(-3px);background:var(--blue-hi)}
 .wa-float:active{transform:scale(.93)}
 .wa-float:focus-visible{outline:2px solid var(--sky);outline-offset:4px}
-@media(max-width:640px){.wa-float{right:16px;width:54px;height:54px}.wa-float svg{width:28px;height:28px}}
+@media(max-width:640px){.wa-float{right:14px;bottom:calc(14px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));width:50px;height:50px}.wa-float svg{width:26px;height:26px}}
 
 /* GALERIA DO PRESS KIT — grade limpa e igual, sem descrição e sem
    botão na frente; baixar em alta só dentro do arquivo aberto. */
@@ -907,7 +911,7 @@ sideCarousel(
   for(var i=0;i<=max;i++){
     var d=document.createElement('button');
     d.type='button';d.className='front-dot';
-    d.setAttribute('aria-label','Ir para a foto '+(i+1)+' de '+figures.length);
+    d.setAttribute('aria-label','Ir para a foto '+(i+1)+' de '+(max+1));
     (function(idx){d.addEventListener('click',function(){goTo(idx)})})(i);
     dotsBox.appendChild(d);dots.push(d);
   }
