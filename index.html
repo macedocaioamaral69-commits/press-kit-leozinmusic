@@ -573,11 +573,13 @@ section{padding:clamp(34px,5.5vh,56px) 0}
 
 <section class="next-dates" style="max-width:1100px;margin:0 auto;padding:28px 22px 6px">
 <h2 style="font-family:Archivo,sans-serif;font-size:clamp(28px,5vw,44px);margin:0 0 14px">Next Dates<em style="color:#3b82f6">.</em></h2>
-<div style="display:flex;align-items:center;gap:18px;background:rgba(10,18,38,.72);border:1px solid rgba(59,130,246,.35);border-radius:14px;padding:16px 20px">
+<div class="nd-card" data-date="2027-01-09" style="display:flex;align-items:center;gap:18px;background:rgba(10,18,38,.72);border:1px solid rgba(59,130,246,.35);border-radius:14px;padding:16px 20px">
 <div style="text-align:center;line-height:1"><div style="font-size:34px;font-weight:800">09</div><div style="font-size:12px;letter-spacing:2px;opacity:.75">JAN 2027</div></div>
 <div style="width:1px;align-self:stretch;background:rgba(255,255,255,.15)"></div>
 <div><div style="font-size:19px;font-weight:700">Juicce — Taturana Festival</div><div style="opacity:.75;font-size:14px">Bauru — SP</div></div>
-</div></section>
+</div><style>.nd-card.past{opacity:.42}.nd-card.past *{text-decoration:line-through;text-decoration-color:#3b82f6}.nd-card.past a{display:none!important;pointer-events:none}</style>
+<script>(function(){var hoje=new Intl.DateTimeFormat('en-CA',{timeZone:'America/Sao_Paulo',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());document.querySelectorAll('.nd-card[data-date]').forEach(function(c){if(c.getAttribute('data-date')<hoje)c.classList.add('past');});})();</script>
+</section>
 
 <!-- RELEASE: carreira só aqui dentro, sem título e sem repetição -->
 <section class="bio-section" aria-label="Release">
